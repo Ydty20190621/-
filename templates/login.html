@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>后台登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 70px 15px 30px;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: clamp(28px, 6vw, 40px) clamp(22px, 5vw, 35px);
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(16px);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+        }
+        h2 {
+            text-align: center;
+            color: #f8fafc;
+            margin-bottom: 35px;
+            font-weight: 500;
+            font-size: clamp(20px, 4vw, 24px);
+        }
+        .item {
+            margin-bottom: 24px;
+        }
+        .item label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            font-size: clamp(15px, 3vw, 16px);
+        }
+        .item input {
+            width: 100%;
+            height: clamp(48px, 11vw, 54px);
+            padding: 0 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: clamp(15px, 3vw, 16px);
+            outline: none;
+        }
+        .item input:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+        }
+        .login-btn {
+            width: 100%;
+            height: clamp(50px, 12vw, 56px);
+            margin-top:10px;
+            border: none;
+            border-radius:10px;
+            background: linear-gradient(90deg,#2563eb,#3b82f6);
+            color:#fff;
+            font-size: clamp(16px, 3vw, 17px);
+            cursor:pointer;
+            transition:0.3s;
+        }
+        .login-btn:hover{
+            opacity:0.9;
+            transform:translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>后台管理系统登录</h2>
+    <form method="post">
+        <div class="item">
+            <label>用户名</label>
+            <input type="text" name="username" placeholder="请输入账号" required>
+        </div>
+        <div class="item">
+            <label>密码</label>
+            <input type="password" name="password" placeholder="请输入密码" required>
+        </div>
+        <button class="login-btn" type="submit">登录进入后台</button>
+    </form>
+</div>
+</body>
+</html>

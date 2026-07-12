@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>襄阳市跃动体育 - 预约信息填写</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e0f7fa 0%, #f0f9ff 50%, #f8feff 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 70px 15px 30px;
+        }
+        .container {
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: clamp(25px, 5vw, 40px) clamp(20px, 4vw, 35px);
+            box-shadow: 0 8px 32px rgba(31, 138, 202, 0.12);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+        .title {
+            text-align: center;
+            font-size: clamp(22px, 5vw, 32px);
+            font-weight: normal;
+            margin-bottom: 40px;
+            color: #1a365d;
+        }
+        .form-item {
+            margin-bottom: 30px;
+        }
+        .form-item label {
+            display: block;
+            font-size: clamp(16px, 3vw, 18px);
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+        .form-item input,
+        .form-item select,
+        .form-item textarea {
+            width: 100%;
+            height: clamp(52px, 12vw, 60px);
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            padding: 0 18px;
+            font-size: clamp(15px, 3vw, 17px);
+            outline: none;
+            background: rgba(255,255,255,0.85);
+            transition: 0.2s;
+        }
+        .form-item input:focus,
+        .form-item select:focus,
+        .form-item textarea:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+        }
+        .form-item textarea {
+            height: clamp(75px, 18vw, 90px);
+            padding: 12px 18px;
+            resize: none;
+        }
+        .submit-btn {
+            width: 100%;
+            height: clamp(56px, 13vw, 64px);
+            background: linear-gradient(90deg, #3182ce, #2b6cb0);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: clamp(17px, 3.5vw, 20px);
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            background: linear-gradient(90deg, #2b6cb0, #2c5282);
+            transform: translateY(-2px);
+        }
+        .tip-error{
+            color:#dc2626;
+            margin-top:6px;
+            font-size:15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title">襄阳市跃动体育 · 预约信息填写</h1>
+    <form action="/submit" method="post" id="reserveForm" onsubmit="return checkCustomPound()">
+        <div class="form-item">
+            <label>预约人姓名</label>
+            <input name="name" type="text" placeholder="请填写姓名" required>
+        </div>
+        <div class="form-item">
+            <label>预约人电话</label>
+            <input name="phone" type="tel" placeholder="请填写手机号码" required>
+        </div>
+        <div class="form-item">
+            <label>线品类</label>
+            <select name="line_type" required>
+                <option value="">请选择线品类</option>
+                <option>李宁Li Ning NO.1</option>
+                <option>李宁Li Ning NO.5</option>
+                <option>李宁Li Ning NO.7</option>
+                <option>李宁Li Ning N9</option>
+                <option>李宁Li Ning N58</option>
+                <option>李宁Li Ning N61</option>
+                <option>李宁Li Ning N63</option>
+                <option>李宁Li Ning N65</option>
+                <option>李宁Li Ning N68</option>
+                <option>李宁Li Ning N69</option>
+                <option>李宁Li Ning N70</option>
+                <option>李宁Li Ning L64</option>
+                <option>李宁Li Ning L67</option>
+                <option>李宁Li Ning L67N</option>
+                <option>李宁Li Ning L67Q</option>
+                <option>李宁Li Ning LT61</option>
+                <option>李宁Li Ning LT66</option>
+                <option>李宁Li Ning LT70</option>
+                <option>YONEX XB63</option>
+                <option>YONEX 65</option>
+                <option>YONEX XB65</option>
+                <option>YONEX 65Ti</option>
+                <option>YONEX 66U</option>
+                <option>YONEX 80</option>
+                <option>YONEX 95</option>
+                <option>YONEX AB</option>
+                <option>YONEX SKY</option>
+                <option>YONEX(网线)</option>
+                <option>胜利victor 66N</option>
+                <option>TAAN A6</option>
+                <option>TAAN 75</option>
+                <option>TAAN 95</option>
+                <option>TAAN 法师</option>
+                <option>TAAN 精灵</option>
+                <option>TAAN 5600(网线)</option>
+                <option>TAAN 6000(网线)</option>
+                <option>RSL</option>
+                <option>自带线(羽毛球拍)</option>
+                <option>自带线(网球拍)</option>
+            </select>
+        </div>
+
+        <div class="form-item">
+            <label>磅数类型</label>
+            <select name="poundType" id="poundType" required onchange="switchPound()">
+                <option value="">请选择磅数类型</option>
+                <option value="fixed">固定整数磅</option>
+                <option value="half">半磅（固定磅+0.5）</option>
+                <option value="custom">错磅（1磅范围内自定义填写）</option>
+            </select>
+        </div>
+
+        <!-- 固定整数磅 20~35磅 -->
+        <div class="form-item" id="fixedBox" style="display:none;">
+            <label>选择固定整数磅</label>
+            <select name="pound">
+                <option value="">请选择磅数</option>
+                <option>20磅</option><option>21磅</option><option>22磅</option><option>23磅</option><option>24磅</option>
+                <option>25磅</option><option>26磅</option><option>27磅</option><option>28磅</option><option>29磅</option>
+                <option>30磅</option><option>31磅</option><option>32磅</option><option>33磅</option><option>34磅</option>
+                <option>35磅</option>
+            </select>
+        </div>
+
+        <!-- 半磅 20.5 ~ 34.5磅 -->
+        <div class="form-item" id="halfBox" style="display:none;">
+            <label>选择半磅数值</label>
+            <select name="pound">
+                <option value="">请选择磅数</option>
+                <option>20.5磅</option><option>21.5磅</option><option>22.5磅</option><option>23.5磅</option>
+                <option>24.5磅</option><option>25.5磅</option><option>26.5磅</option><option>27.5磅</option>
+                <option>28.5磅</option><option>29.5磅</option><option>30.5磅</option><option>31.5磅</option>
+                <option>32.5磅</option><option>33.5磅</option><option>34.5磅</option>
+            </select>
+        </div>
+
+        <!-- 错磅示例改为25.5～26.5 -->
+        <div class="form-item" id="customBox" style="display:none;">
+            <label>错磅手动填写（仅允许标准磅数上下浮动1磅以内）</label>
+            <input name="pound" id="customPound" type="text" placeholder="示例：25.5～26.5">
+            <div class="tip-error" id="errorTip" style="display:none;"></div>
+        </div>
+
+        <div class="form-item">
+            <label>是否付款</label>
+            <select name="pay_status" required>
+                <option value="">请选择付款状态</option>
+                <option>已付</option>
+                <option>未付</option>
+            </select>
+        </div>
+
+        <div class="form-item">
+            <label>预约时间</label>
+            <input name="reserve_time" type="datetime-local" required>
+        </div>
+
+        <div class="form-item">
+            <label>备注信息</label>
+            <textarea name="remark" placeholder="可填写球拍特殊要求、加急说明等，选填"></textarea>
+        </div>
+
+        <button class="submit-btn" type="submit">提交预约</button>
+    </form>
+</div>
+
+    <script>
+        function switchPound() {
+            let type = document.getElementById("poundType").value;
+            document.getElementById("fixedBox").style.display = "none";
+            document.getElementById("halfBox").style.display = "none";
+            document.getElementById("customBox").style.display = "none";
+            document.getElementById("errorTip").style.display = "none";
+
+            if (type === "fixed") {
+                document.getElementById("fixedBox").style.display = "block";
+            } else if (type === "half") {
+                document.getElementById("halfBox").style.display = "block";
+            } else if (type === "custom") {
+                document.getElementById("customBox").style.display = "block";
+            }
+        }
+
+        function checkCustomPound(){
+            const type = document.getElementById("poundType").value;
+            if(type !== "custom") return true;
+
+            const inputVal = document.getElementById("customPound").value.trim();
+            const errorTip = document.getElementById("errorTip");
+            errorTip.style.display = "none";
+
+            let num = parseFloat(inputVal);
+            if(isNaN(num)){
+                errorTip.innerText = "请输入合法数字磅数";
+                errorTip.style.display = "block";
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

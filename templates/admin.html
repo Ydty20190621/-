@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单后台管理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(120deg, #f7fafc 0%, #edf2f7 100%);
+            background-attachment: fixed;
+            padding: 80px 15px 30px;
+        }
+        .wrap{
+            max-width:1400px;
+            margin:0 auto;
+        }
+        h2{
+            color:#2d3748;
+            margin-bottom:25px;
+            font-weight:600;
+            font-size: clamp(20px, 4vw, 24px);
+        }
+        .table-box {
+            width: 100%;
+            overflow-x: auto;
+            border-radius:12px;
+        }
+        table {
+            min-width: 900px;
+            width: 100%;
+            border-collapse: collapse;
+            background:#fff;
+            border-radius:12px;
+            overflow:hidden;
+            box-shadow:0 4px 20px rgba(0,0,0,0.06);
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding:12px 8px;
+            text-align: center;
+            font-size:15px;
+            white-space: nowrap;
+        }
+        th {
+            background-color: #2d3748;
+            color:#ffffff;
+        }
+        tr:hover td{
+            background-color:#f7fafc;
+        }
+        a {
+            color:#dc2626;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+    <h2>全部预约订单列表</h2>
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>编号</th>
+                <th>姓名</th>
+                <th>电话</th>
+                <th>线品类</th>
+                <th>磅数类型</th>
+                <th>磅数</th>
+                <th>付款状态</th>
+                <th>预约时间</th>
+                <th>备注</th>
+                <th>提交时间</th>
+                <th>操作</th>
+            </tr>
+            {% for item in list_data %}
+            <tr>
+                <td>{{ item[0] }}</td>
+                <td>{{ item[1] }}</td>
+                <td>{{ item[2] }}</td>
+                <td>{{ item[3] }}</td>
+                <td>{{ item[4] }}</td>
+                <td>{{ item[5] }}</td>
+                <td>{{ item[6] }}</td>
+                <td>{{ item[7] }}</td>
+                <td>{{ item[8] }}</td>
+                <td>{{ item[9] }}</td>
+                <td><a href=" " onclick="return confirm('确定删除该订单？')">删除</a ></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+</body>
+</html>
